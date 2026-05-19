@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/">
+   
+
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" type="image/x-icon" href="./images/fav.png">
+
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111; /* dark background for the whole page */
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        th {
+            /* width: 200px; */
+            border: 1px solid gainsboro;
+            background-color: rgba(12, 12, 12, 0.807);
+            padding: 10px;
+            font-size: 18px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid gainsboro;
+        }
+
+     
+        button {
+            background-color: orange;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            text-align: center;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #e67e22; /* lighter orange on hover */
+        }
+
+        button:focus {
+            outline: none;
+        }
+
+        /* Optional: Add a little bit of animation to the hover effect */
+        button:hover {
+            transform: scale(1.05);
+            transition: 0.3s;
+        }
+        .odd {
+            overflow-x: auto;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* #xyz{height:10px !important; overflow: hidden;} */
+      
+
+    </style>
+</head>
+<body class="bg-black">
+    <nav class="navbar navbar-expand-md navbar-dark bg-black position-sticky"
+    style="top:10px; border-bottom: 1px solid gray;">
+    <div class="container">
+        <a class=" " title="The Skill Boost" style="color:orange;" href="index.html"><img src="./images/pnglogo.png"
+                width="80px" alt="The Skill Boost"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="fa fa-bars" style="color:orange"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class=" navbar-nav ms-auto ">
+                <li class="nav-item pt-md-3" style="height: 80px;">
+                    <a class="nav-link text-white " aria-current="page" href="./admin.html">Contact Details</a>
+                </li>
+
+                <li class="nav-item pt-md-3" style="height: 80px;">
+                    <a class="nav-link text-white" href="./adminquery.html">Query</a>
+                </li>
+                <li class="nav-item pt-md-3" style="height: 80px;">
+                    <a class="nav-link text-white" href="./advice.html">Advice</a>
+                </li>
+                <li class="nav-item pt-md-3" style="height: 80px;">
+                    <a class="nav-link text-white" href="./adminblogs.html">Blogs</a>
+                </li>
+            </ul>
+
+
+        </div>
+    </div>
+</nav>
+
+<div class="container odd">
+    <h1 class="text-center py-5">All Blogs Shown Here (Admin Pannel)</h1>
+    <div class="d-flex justify-content-end">
+        <a href="./Blog/createblog.html">
+    <Button class="px-5 text-white btn btn-success "> Add Blog</Button>
+</a>
+</div>
+    <table class="table table-dark table-striped table-hover">
+        <thead class="text-warning">
+            <tr class="text-center">
+                <th>S.No.</th>
+                <th style="width: 100px;">Date</th>
+                <th>Blog title</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="output">
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function handleDelete(id) {
+        console.log("Attempting to delete user with ID:", id);
+
+        fetch(`https://the-skill-boost-server.onrender.com/deletee/${id}`, {
+            method: 'DELETE',
+        })
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error('Failed to delete user');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.message) {
+                    alert(data.message);
+                    location.reload();
+                } else {
+                    alert('Failed to delete the user. Please try again.');
+                }
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                alert('An error occurred. Please try again.');
+            });
+    }
+    var No = 1
+
+    fetch('https://the-skill-boost-server.onrender.com/show')
+        .then(response => response.json())
+        .then(json => {
+
+            const outputElement = document.getElementById("output");
+            outputElement.innerHTML = '';
+
+            for (let i = 0; i < json.length; i++) {
+                const blogt = json[i].Title;
+                const Date = json[i].Date;
+                const description = json[i].Description;
+                const id = json[i]._id;
+
+                outputElement.innerHTML += `
+                <tr id="xyz">
+                    <td>${No}</td>
+                    <td>${Date}</td>
+                    <td>${blogt}</td>
+                    <td class="DSC">${description}</td>
+                    <td> <button onclick="handleDelete('${id}')">Delete</button></td>
+                </tr>
+                `;
+                No= No +1
+            }
+        })
+        .catch(error => console.error('Error fetching data:', error));
+</script>
+
+
+ 
+</body>
+</html>
